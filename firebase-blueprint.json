@@ -1,0 +1,78 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile containing roles, preferences, and aggregate focus metrics.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "The unique user authentication ID." },
+        "displayName": { "type": "string", "description": "User display name from Google Auth." },
+        "email": { "type": "string", "description": "The Google account email." },
+        "role": { "type": "string", "enum": ["admin", "user"], "description": "System access role: admin (aa0976548883@gmail.com) or user." },
+        "focusSeconds": { "type": "integer", "description": "Accumulated focus duration in seconds." },
+        "isRestMode": { "type": "boolean", "description": "Whether the user is currently in rest mode." },
+        "ecosphere": {
+          "type": "object",
+          "description": "Current ecological parameters of the companion terrarium.",
+          "properties": {
+            "scene": { "type": "string" },
+            "companion": { "type": "string" },
+            "stage": { "type": "string" },
+            "stability": { "type": "integer" },
+            "plantGrowth": { "type": "integer" },
+            "humidity": { "type": "integer" },
+            "activeTheme": { "type": "string" },
+            "unlockedCreatures": { "type": "array" },
+            "unlockedScenes": { "type": "array" }
+          }
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "User's synchronized checklist tracking items and completed subtasks.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "priority": { "type": "string", "enum": ["high", "medium", "stable"] },
+        "category": { "type": "string" },
+        "completed": { "type": "boolean" },
+        "subTasks": { "type": "array" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "title", "priority", "completed"]
+    },
+    "MoodLog": {
+      "title": "MoodLog",
+      "description": "User mood flora logs mapped to sprouted garden elements.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "emoji": { "type": "string" },
+        "label": { "type": "string" },
+        "stressLevel": { "type": "integer" },
+        "note": { "type": "string" },
+        "timestamp": { "type": "string" }
+      },
+      "required": ["id", "emoji", "stressLevel", "timestamp"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "Root user details including role and companion state."
+    },
+    "users/{userId}/tasks/{taskId}": {
+      "schema": "Task",
+      "description": "User-specific checklist items and goals."
+    },
+    "users/{userId}/moodLogs/{logId}": {
+      "schema": "MoodLog",
+      "description": "Chronological mood seed recordings."
+    }
+  }
+}

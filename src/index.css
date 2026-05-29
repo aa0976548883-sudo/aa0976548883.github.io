@@ -1,0 +1,104 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+html, body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+/* Custom CSS Keyframes and Animations for Ecosphere */
+
+@keyframes rain {
+  0% { transform: translateY(-50px); opacity: 0; }
+  20% { opacity: 0.6; }
+  80% { opacity: 0.6; }
+  100% { transform: translateY(350px); opacity: 0; }
+}
+
+@keyframes snow {
+  0% { transform: translateY(-10px) translateX(0); opacity: 0; }
+  20% { opacity: 0.7; }
+  80% { opacity: 0.7; }
+  100% { transform: translateY(350px) translateX(15px); opacity: 0; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) translateX(0); opacity: 0.3; }
+  50% { transform: translateY(-15px) translateX(8px); opacity: 0.8; }
+}
+
+@keyframes bubbleUp {
+  0% { transform: translateY(0) scale(1); opacity: 0.2; }
+  50% { opacity: 0.7; }
+  100% { transform: translateY(-300px) scale(1.3); opacity: 0; }
+}
+
+@keyframes gentleBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+@keyframes pingSlow {
+  0% { transform: scale(0.9); opacity: 0.3; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Helper Animation classes */
+.animate-rain-1 { animation: rain 1.8s linear infinite; }
+.animate-rain-2 { animation: rain 2s linear infinite 0.4s; }
+.animate-rain-3 { animation: rain 1.5s linear infinite 0.8s; }
+.animate-rain-4 { animation: rain 2.2s linear infinite 1.2s; }
+
+.animate-snow-1 { animation: snow 4s linear infinite; }
+.animate-snow-2 { animation: snow 5s linear infinite 1.5s; }
+.animate-snow-3 { animation: snow 4.5s linear infinite 0.6s; }
+
+.animate-floating-slow { animation: float 6s ease-in-out infinite; }
+.animate-floating-mid { animation: float 4.5s ease-in-out infinite 1s; }
+.animate-floating-fast { animation: float 3.2s ease-in-out infinite 0.5s; }
+
+.animate-bubble-up { animation: bubbleUp 5s ease-in infinite; }
+.animate-bubble-up-slow { animation: bubbleUp 8s ease-in infinite 2s; }
+
+.animate-gentle-bob { animation: gentleBob 4s ease-in-out infinite; }
+.animate-ping-slow { animation: pingSlow 3.5s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+.animate-fade-in { animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.animate-spin-slow { animation: spin 10s linear infinite; }
+
+/* Custom styled inputs & scrollbars */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.8);
+  cursor: pointer;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(120, 120, 120, 0.15);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(120, 120, 120, 0.3);
+}
+
+/* Text glow utilities */
+.text-shadow-glow {
+  text-shadow: 0 0 8px rgba(16, 185, 129, 0.3);
+}

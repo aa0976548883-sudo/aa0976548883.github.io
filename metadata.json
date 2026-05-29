@@ -1,0 +1,6 @@
+{
+  "name": "生息 Ecosphere",
+  "description": "生態陪伴型壓力管理系統。把生活狀態，養成一座會呼吸的生態。結合微型任務、減壓專注、心情植物與 AI 生態觀察，協助落實身心平穩與心理恢復力。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
